@@ -4,7 +4,7 @@ window.APP_META = {
   short: 'Hanashimashō',
   nameNative: '話しましょう',
   tagline: 'Japanese from zero, for clinicians',
-  version: '1.1.2',
+  version: '1.2.0',
   kofi: 'https://ko-fi.com/isaymotion',   // support link shown in the footer
   repo: 'Japanese',
   updated: 'November 2026',
@@ -13,7 +13,7 @@ window.APP_META = {
   // Institution shown on handouts and in the ward tools when they arrive. This app is not tied to one hospital:
   // names, address and form labels are read from data/hospital.js (edit that file for your own service).
   institution: { name: (window.HOSPITAL && HOSPITAL.name) || '', address: (window.HOSPITAL && HOSPITAL.address) || '', short: (window.HOSPITAL && HOSPITAL.shortName) || '', deescForm: (window.HOSPITAL && HOSPITAL.forms && HOSPITAL.forms.deesc) || '', dischargeForm: (window.HOSPITAL && HOSPITAL.forms && HOSPITAL.forms.discharge) || '' },
-  attribution: 'App created by Isabella Navarro, MD. Latest version November 2026. isaymotion@gmail.com'
+  attribution: 'App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com'
 };
 
 /* Show the "Other apps" group in the menu? Off for now, as in the other apps; the list is kept in step so it can be switched on later. */

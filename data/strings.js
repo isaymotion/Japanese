@@ -8,6 +8,10 @@
    Placeholders like {name} are filled in by the code. */
 window.STRINGS = {
   en: {
+    'sidebar.hide': 'Hide the sidebar',
+    'sidebar.show': 'Show the sidebar',
+    'sidebar.focus': 'Full screen (hide all bars)',
+    'focus.exit': 'Exit full screen',
     'skip': 'Skip to content',
     'menu.title': 'Menu',
     'menu.open': 'Open menu',
@@ -72,6 +76,10 @@ window.STRINGS = {
 
   // Second shell language: Japanese (draft). Any key missing here falls back to `en`.
   tl: {
+    'sidebar.hide': 'サイドバーを かくす',
+    'sidebar.show': 'サイドバーを ひょうじする',
+    'sidebar.focus': 'ぜんがめん（バーを すべて かくす）',
+    'focus.exit': 'ぜんがめんを おわる',
     'skip': '本文《ほんぶん》 へ 進《すす》む',
     'menu.title': 'メニュー',
     'menu.open': 'メニュー を 開《ひら》く',

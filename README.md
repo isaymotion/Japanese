@@ -4,7 +4,7 @@
 
 話しましょう (*hanashimashō*) means "let's talk." This web app teaches Japanese from zero to an English speaker, with a heavy focus on grammar and vocabulary, and then the psychiatric interview in Japanese. It is the Japanese sister app of [Usap Tayo](https://isaymotion.github.io/Tagalog/) (Tagalog) and Hablemos (Spanish) and runs on the same engine.
 
-**App created by Isabella Navarro, MD. Latest version November 2026. isaymotion@gmail.com**
+**App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com**
 
 Version **1.1.0** (2026-11-21; Immersion added, see below). Version 1.0.0 (2026-11-19): the learn track with kanji study and stroke order, vocabulary and listening practice, the full interview, case simulations, the clinical tools and printable handouts. All Japanese is a **draft for review** by a native Japanese-speaking clinician.
 
