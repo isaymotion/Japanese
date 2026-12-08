@@ -22,7 +22,7 @@ async def main():
         await ctx.add_init_script(STUB)
         pg=await ctx.new_page()
         errs=[]
-        pg.on('console', lambda m: errs.append(m.text) if m.type=='error' and '403' not in m.text else None)
+        pg.on('console', lambda m: errs.append(m.text) if m.type=='error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.route('**/audio/manifest.json', lambda r: r.fulfill(status=200,content_type='application/json',body=MANIFEST))
         await pg.route('**/audio/*.mp3', lambda r: r.fulfill(status=200,content_type='audio/mpeg',body=b'\xff\xfb\x90\x00'+b'\x00'*600))

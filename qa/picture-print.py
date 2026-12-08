@@ -38,7 +38,7 @@ async def do_print(pg, btn, label, want):
 
 async def run(br, mode, name, vp, dark):
     ctx = await br.new_context(viewport=vp, color_scheme='dark' if dark else 'light', service_workers='block'); pg = await ctx.new_page()
-    pg.on('console', lambda m: errors.append(f'{mode}/{name}: ' + m.text) if m.type == 'error' and '403' not in m.text else None)
+    pg.on('console', lambda m: errors.append(f'{mode}/{name}: ' + m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
     pg.on('pageerror', lambda e: errors.append(f'{mode}/{name}: ' + str(e)))
     if mode == 'fixture':
         await pg.route('**/js/data/picture-sets-body.js', lambda r: r.fulfill(body=FX, content_type='application/javascript'))

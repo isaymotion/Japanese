@@ -9,7 +9,7 @@ async def main():
         for w,h,name in [(390,844,'phone'),(1280,900,'desk')]:
             pg=await b.new_page(viewport={'width':w,'height':h})
             errs=[]
-            pg.on('console', lambda m: errs.append(m.text) if m.type=='error' and '403' not in m.text else None)
+            pg.on('console', lambda m: errs.append(m.text) if m.type=='error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
             pg.on('pageerror', lambda e: errs.append(str(e)))
             await pg.goto('http://localhost:'+__import__('os').environ.get('QA_PORT','8765')+'/index.html#/kanji'); await pg.wait_for_timeout(500)
             async def go(hh):

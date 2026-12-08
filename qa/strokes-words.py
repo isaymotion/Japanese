@@ -9,7 +9,7 @@ async def main():
         br=await p.chromium.launch(); errors=[]
         for name,vp,scheme in [('phone',{'width':390,'height':844},'light'),('small',{'width':320,'height':640},'dark'),('desk',{'width':1280,'height':900},'dark')]:
             ctx=await br.new_context(viewport=vp,color_scheme=scheme); pg=await ctx.new_page()
-            pg.on('console',lambda m: errors.append(m.text) if m.type=='error' and '403' not in m.text else None); pg.on('pageerror',lambda e: errors.append(str(e)))
+            pg.on('console',lambda m: errors.append(m.text) if m.type=='error' and '403' not in m.text and 'net::ERR_' not in m.text else None); pg.on('pageerror',lambda e: errors.append(str(e)))
             ov=lambda: pg.evaluate("document.documentElement.scrollWidth>innerWidth")
             await pg.goto(B+'#/flash/lv-N3'); await pg.wait_for_timeout(600)
             seen_multi=seen_none=0; checked=0

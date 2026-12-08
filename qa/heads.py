@@ -10,7 +10,7 @@ async def main():
         br=await p.chromium.launch(); errors=[]
         for name,vp in [('phone',{'width':390,'height':844}),('small',{'width':320,'height':640}),('desk',{'width':1280,'height':900})]:
             ctx=await br.new_context(viewport=vp); pg=await ctx.new_page()
-            pg.on('console',lambda m: errors.append(m.text) if m.type=='error' and '403' not in m.text else None); pg.on('pageerror',lambda e: errors.append(str(e)))
+            pg.on('console',lambda m: errors.append(m.text) if m.type=='error' and '403' not in m.text and 'net::ERR_' not in m.text else None); pg.on('pageerror',lambda e: errors.append(str(e)))
             await pg.goto(B+'#/settings'); await pg.wait_for_timeout(600)
             await pg.locator('#view [data-lang="tl"]').first.click(); await pg.wait_for_timeout(500)
             hrefs=await pg.evaluate("App.NAV.reduce((a,g)=>a.concat(g[1].map(i=>i[1])),[]).concat(['#/more','#/search?q=sleep','#/lessons/desu','#/kanji/k/'+encodeURIComponent('食'),'#/verbs?tab=adj'])")

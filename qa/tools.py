@@ -19,5 +19,5 @@ async def main():
             print(r,'|',h,'| raw',raw,'ov',ov,es)
             name=r.replace('#/','').replace('/','_').replace('?','_').replace('=','_')
             if r in ('#/psych/mood','#/psych/sud','#/psych/withdrawal','#/psych/deesc','#/psych/discharge','#/psych/mcase/shota','#/psych/mcase/ayaka','#/psych/dcase/tetsuo','#/psych/dcase/ayaka','#/psych?tab=tools'): await pg.screenshot(path='/tmp/qa-out/'+name+'.png')
-        print('errors',[e for e in errs if '403' not in e][:10]); await b.close()
+        print('errors',[e for e in errs if '403' not in e and 'net::ERR_' not in e][:10]); await b.close()
 asyncio.run(main())

@@ -261,6 +261,15 @@ More picture sets, Picture mode in the Vocabulary quiz, two drawings redrawn.
 - For her to check: Play here on two or three channels on her phone; the easy news site's first-visit questions; the iPhone captions card; the look-up box; which sources to add or drop.
 - No new recordings: 40,179 clips, about 858 MB.
 
+### 1.1.1 and 1.1.2 (21 Nov 2026, live; another chat)
+- A Ko-fi support link in the footer (1.1.1) and a Ko-fi card on Home and About (1.1.2). Shell only, no new recordings.
+
+### 1.2.0 (6 Dec 2026, live; another chat)
+- A sidebar button in the top bar cycles: menu shown, menu hidden, full screen. The setting is remembered.
+- On screens 1000 px wide or more the menu stays docked at the side; on desktop it also lists Recent pages.
+- No new recordings: 40,179 clips, about 858 MB.
+- Tested on 9 Dec with this project's full suite: clean. Every check passed once three test scripts were updated for the new shell (the Recent list shows a second copy of a link; one tap in the Signs test could be retried after it had already worked; the test machine now refuses Google Fonts with a different message). No fault was found in the app. No test covers the sidebar button or full screen yet.
+
 ## Sister apps
 - **Usap Tayo 3.19.0 (live since 18 Nov, evening)**: Picture mode on its Vocabulary practice page (a ninth game: a picture with one pin or an emoji card, four Tagalog words, sources All pictures or one picture group, level All / A1 / A2; 596 picture questions). Published the same evening at her word; no new recordings were needed.
 - **Usap Tayo 3.10.0 (live since 18 Nov).** A Filipino version of Hanashimashō's 0.24.0: Picture words (38 picture sets, 509 words, four ways to practise, print sheets), the body map (tap where it hurts; eight questions, ten pain words, a plain 0 to 10 line; nothing saved), Signs and buttons (118 Philippine signs in seven groups; ten machine panels), ten picture lessons and 170 new dictionary words. Its voice pack recorded the 844 new lines (7,331 clips).

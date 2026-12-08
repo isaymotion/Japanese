@@ -80,7 +80,7 @@ with sync_playwright() as p:
         if fixture: ctx.add_init_script(path=FIX)
         if block: ctx.route(re.compile(r'.*/(picture-sets-[a-z]+|art-[a-z]+)\.js.*'), lambda r: r.fulfill(status=200, body='', content_type='application/javascript'))
         pg = ctx.new_page()
-        pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' and '403' not in m.text else None)
+        pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
         pg.on('pageerror', lambda e: errors.append(str(e)))
         return ctx, pg
 

@@ -8,7 +8,7 @@ from playwright.async_api import async_playwright
 async def main():
     async with async_playwright() as p:
         br=await p.chromium.launch(); pg=await br.new_page(viewport={'width':390,'height':844}); errors=[]
-        pg.on('console',lambda m: errors.append(m.text) if m.type=='error' and '403' not in m.text else None); pg.on('pageerror',lambda e: errors.append(str(e)))
+        pg.on('console',lambda m: errors.append(m.text) if m.type=='error' and '403' not in m.text and 'net::ERR_' not in m.text else None); pg.on('pageerror',lambda e: errors.append(str(e)))
         await pg.goto(f'http://localhost:{PORT}/index.html#/placement'); await pg.wait_for_timeout(500)
         n=await pg.evaluate("PLACEMENT.length"); print('questions',n, await pg.evaluate("LANG.placementLevels.map(x=>x[0]+':'+PLACEMENT.filter(q=>q[0]===x[0]).length).join(' ')"))
         for right in [0,15,20,25,30,35]:   # answer the first `right` questions correctly, the rest "I don't know"

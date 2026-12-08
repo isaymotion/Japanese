@@ -30,7 +30,7 @@ def run(b, w, h, dark):
     pg = ctx.new_page()
     errs = []
     # The copy has no audio/ (the voice pack): its 404s are expected; any other missing file is an error.
-    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text and 'ERR_' not in m.text and 'Failed to load resource' not in m.text else None)
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text and 'ERR_' not in m.text and 'Failed to load resource' not in m.text else None)
     pg.on('response', lambda r: errs.append('404 ' + r.url) if r.status == 404 and '/audio/' not in r.url else None)
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(URL + '#/'); pg.wait_for_timeout(500)

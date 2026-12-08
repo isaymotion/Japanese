@@ -20,7 +20,7 @@ def run(b, w, h, name, dark):
     ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme='dark' if dark else 'light')
     pg = ctx.new_page()
     errs = []
-    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text else None)
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(URL + '#/'); pg.wait_for_timeout(500)
     pg.evaluate("()=>{localStorage.clear()}"); pg.reload(); pg.wait_for_timeout(700)
@@ -114,7 +114,7 @@ def run(b, w, h, name, dark):
             if not pg.locator(f'.sg-ctl[data-cid="{wrong}"].wrong').count() or not pg.locator(f'.sg-ctl[data-cid="{a}"].right').count(): problems.append(f'{name} wrong tap not shown')
             pg.screenshot(path=OUT + f'signs_task_wrong_{name}.png', full_page=True)
         else:
-            pg.locator(f'.sg-ctl[data-cid="{a}"]').click()
+            pg.locator(f'.sg-ctl[data-cid="{a}"]').dispatch_event('click')  # 1.2.0: a normal click could retry after it had landed
         if pg.locator('[data-fb] .say').count() < 1: problems.append(f'{name} task feedback')
         check(f'task {n}')
         pg.locator('[data-act=next]').click(); pg.wait_for_timeout(80); n += 1

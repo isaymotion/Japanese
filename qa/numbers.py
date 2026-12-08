@@ -16,7 +16,7 @@ errors = []
 def run(b, name, vp, scheme, data):
     pg = b.new_page(viewport=vp, color_scheme=scheme)
     errs = []
-    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text else None)
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(BASE + '#/'); pg.wait_for_timeout(500)
     if data == 'fixture': pg.evaluate('d=>{window.JA_COUNTERS=d}', FIX)

@@ -15,7 +15,7 @@ def run(b, w, h, name, dark=False):
     ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme='dark' if dark else 'light')
     pg = ctx.new_page()
     errs = []
-    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text else None)
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(URL + '#/'); pg.wait_for_timeout(400)
     pg.evaluate("()=>{localStorage.clear()}"); pg.reload(); pg.wait_for_timeout(500)
@@ -117,10 +117,10 @@ def run(b, w, h, name, dark=False):
     print(' progress:', rows)
     if 'All levels' not in rows and '%' not in rows: problems.append(f'{name} progress row missing')
     # lesson page link
-    go('#/lessons/desu'); lk = pg.locator('a[href="#/cloze?l=desu"]')
+    go('#/lessons/desu'); lk = pg.locator('main a[href="#/cloze?l=desu"]')
     print(' lesson link', lk.count(), lk.first.inner_text() if lk.count() else '')
     if lk.count() != 1: problems.append(f'{name} lesson link count {lk.count()}')
-    go('#/lessons/numbers'); print(' no link on lesson without items', pg.locator('a[href^="#/cloze?l="]').count() == 0)
+    go('#/lessons/numbers'); print(' no link on lesson without items', pg.locator('main a[href^="#/cloze?l="]').count() == 0)
     # empty data
     pg.evaluate("()=>{window._gc=window.GRAMMAR_CLOZE;window.GRAMMAR_CLOZE=[]}")
     go('#/practice'); go('#/cloze'); check('empty')

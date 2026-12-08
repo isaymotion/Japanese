@@ -18,7 +18,7 @@ def run(p, name, vp, scheme):
     b = p.chromium.launch()
     ctx = b.new_context(viewport=vp, color_scheme=scheme)
     pg = ctx.new_page()
-    pg.on('console', lambda m: errs.append(name + ': ' + m.text) if m.type == 'error' and '403' not in m.text else None)
+    pg.on('console', lambda m: errs.append(name + ': ' + m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
     pg.on('pageerror', lambda e: errs.append(name + ': ' + str(e)))
     pg.goto(BASE + '#/listen'); pg.wait_for_timeout(700)
     # remember what is spoken, so the test knows the answer

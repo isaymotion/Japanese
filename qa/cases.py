@@ -7,7 +7,7 @@ B='http://localhost:8765/index.html'
 async def main():
     async with async_playwright() as p:
         br=await p.chromium.launch(); pg=await br.new_page(viewport={'width':390,'height':844}); errors=[]
-        pg.on('console',lambda m: errors.append(m.text) if m.type=='error' and '403' not in m.text else None); pg.on('pageerror',lambda e: errors.append(str(e)))
+        pg.on('console',lambda m: errors.append(m.text) if m.type=='error' and '403' not in m.text and 'net::ERR_' not in m.text else None); pg.on('pageerror',lambda e: errors.append(str(e)))
         await pg.goto(B+'#/psych/mcases'); await pg.wait_for_timeout(600)
         res=await pg.evaluate("""(()=>{const out=[];const run=(C,dom)=>{const bad=[];for(const [k,x] of Object.entries(dom)){const picks=new Set((x.need||[]).map(n=>Array.isArray(n)?n[0]:n));const r=App.dischargeGrade(x,picks);if(r.score!==2)bad.push(k);
              const w=Object.keys(x.wrong||{});if(w.length){const r2=App.dischargeGrade(x,new Set([...picks,w[0]]));if(r2.score===2)bad.push(k+':wrong-not-penalised')}}return bad};

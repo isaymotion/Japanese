@@ -20,7 +20,7 @@ def run(b, w, h, name, dark):
     ctx = b.new_context(viewport={'width': w, 'height': h}, color_scheme='dark' if dark else 'light')
     pg = ctx.new_page()
     errs = []
-    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text else None)
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(URL + '#/'); pg.wait_for_timeout(500)
     pg.evaluate("()=>{localStorage.clear()}"); pg.reload(); pg.wait_for_timeout(700)

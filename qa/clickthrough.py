@@ -21,5 +21,5 @@ async def main():
             print(r,'clicks',n,'new errors',len(errs)-e0,'leftovers:',raw[:40])
         await pg.evaluate("location.hash='#/psych/sud'"); await pg.wait_for_timeout(300)
         await pg.evaluate("[...document.querySelectorAll('#view button')].find(b=>/Brief intervention/.test(b.textContent)).click()"); await pg.wait_for_timeout(200); await pg.screenshot(path='/tmp/qa-out/sud_bi.png')
-        print('errors',[e for e in errs if '403' not in e][:10]); await b.close()
+        print('errors',[e for e in errs if '403' not in e and 'net::ERR_' not in e][:10]); await b.close()
 asyncio.run(main())

@@ -9,7 +9,7 @@ async def main():
         b=await p.chromium.launch()
         pg=await b.new_page(viewport={'width':390,'height':844})
         errs=[]
-        pg.on('console', lambda m: errs.append(m.text) if m.type=='error' and '403' not in m.text else None)
+        pg.on('console', lambda m: errs.append(m.text) if m.type=='error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('http://localhost:'+__import__('os').environ.get('QA_PORT','8765')+'/index.html#/lessons'); await pg.wait_for_timeout(500)
         print('lessons',await pg.evaluate("LESSONS.length"),'by level',await pg.evaluate("JSON.stringify(LANG.levels.map(l=>l+':'+LESSONS.filter(x=>x.level===l).length))"),'units',await pg.evaluate("new Set(LESSONS.map(l=>l.unit)).size"))

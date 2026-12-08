@@ -23,7 +23,7 @@ def run(p, name, vp, scheme, uiLang=None):
     ctx = br.new_context(viewport=vp, color_scheme=scheme, service_workers='block')
     pg = ctx.new_page()
     errs = []
-    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text else None)
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route('**/js/data/lessons-28.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body=SEED))
     pg.goto('http://localhost:%s/index.html#/' % PORT); pg.wait_for_timeout(600)

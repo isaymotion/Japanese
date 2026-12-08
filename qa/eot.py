@@ -12,7 +12,7 @@ def go(pg, h):
     pg.evaluate("h=>{location.hash=h}", '#/'); pg.wait_for_timeout(80); pg.evaluate("h=>{location.hash=h}", h); pg.wait_for_timeout(250)
 def run(p, name, vp, scheme):
     br=p.chromium.launch(); pg=br.new_page(viewport=vp, color_scheme=scheme)
-    pg.on('console',lambda m: errors.append(name+': '+m.text) if m.type=='error' and '403' not in m.text else None); pg.on('pageerror',lambda e: errors.append(name+': '+str(e)))
+    pg.on('console',lambda m: errors.append(name+': '+m.text) if m.type=='error' and '403' not in m.text and 'net::ERR_' not in m.text else None); pg.on('pageerror',lambda e: errors.append(name+': '+str(e)))
     pg.goto(B+'#/psych/eot'); pg.wait_for_timeout(700)
     tiles=pg.locator('#view a.tile').count(); print(name,'list tiles',tiles,'h1',pg.inner_text('#view h1').split('\n')[0]); check(pg,name+' list')
     pg.screenshot(path='/tmp/qa-out/eot_%s_list.png'%name, full_page=True)

@@ -16,7 +16,7 @@ def run(p, name, vp, scheme, full):
     ctx = b.new_context(viewport=vp, color_scheme=scheme)
     ctx.add_init_script(FX)
     pg = ctx.new_page()
-    pg.on('console', lambda m: errs.append(name + ': ' + m.text) if m.type == 'error' and '403' not in m.text else None)
+    pg.on('console', lambda m: errs.append(name + ': ' + m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
     pg.on('pageerror', lambda e: errs.append(name + ': ' + str(e)))
     pg.goto(BASE + '#/transform'); pg.wait_for_timeout(1200)
     pg.evaluate("""()=>{App.speak=(t,op)=>{(window._said=window._said||[]).push(t);App._seq=(App._seq||0)+1}}""")

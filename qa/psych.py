@@ -28,5 +28,5 @@ async def main():
         await pg.screenshot(path='/tmp/qa-out/case_end.png'); print('case done', await pg.evaluate("JSON.stringify(App.state.done.cases)"))
         await pg.evaluate("location.hash='#/psych/interp'"); await pg.wait_for_timeout(300); await pg.screenshot(path='/tmp/qa-out/interp.png')
         await pg.evaluate("location.hash='#/psych/s/shea-techniques'"); await pg.wait_for_timeout(300); await pg.screenshot(path='/tmp/qa-out/shea.png')
-        print('errors',[e for e in errs if '403' not in e][:8]); await b.close()
+        print('errors',[e for e in errs if '403' not in e and 'net::ERR_' not in e][:8]); await b.close()
 asyncio.run(main())

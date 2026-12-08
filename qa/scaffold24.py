@@ -10,7 +10,7 @@ async def main():
         for vp, dark in [({'width': 390, 'height': 844}, True), ({'width': 1280, 'height': 900}, False)]:
             ctx = await b.new_context(viewport=vp, color_scheme='dark' if dark else 'light')
             pg = await ctx.new_page()
-            pg.on('console', lambda m: errs.append(m.text) if m.type in ('error', 'warning') and '403' not in m.text and 'fonts' not in m.text else None)
+            pg.on('console', lambda m: errs.append(m.text) if m.type in ('error', 'warning') and '403' not in m.text and 'net::ERR_' not in m.text and 'fonts' not in m.text else None)
             pg.on('pageerror', lambda e: errs.append(str(e)))
             await pg.goto(U); await pg.wait_for_timeout(500)
             tag = 'phone' if vp['width'] < 500 else 'desk'

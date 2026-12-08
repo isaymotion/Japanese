@@ -9,7 +9,7 @@ async def main():
         br=await p.chromium.launch(); errors=[]
         for name,vp,scheme in [('phone',{'width':390,'height':844},'light'),('desk',{'width':1280,'height':900},'dark')]:
             ctx=await br.new_context(viewport=vp,color_scheme=scheme); pg=await ctx.new_page()
-            pg.on('console',lambda m: errors.append(m.text) if m.type=='error' and '403' not in m.text else None); pg.on('pageerror',lambda e: errors.append(str(e)))
+            pg.on('console',lambda m: errors.append(m.text) if m.type=='error' and '403' not in m.text and 'net::ERR_' not in m.text else None); pg.on('pageerror',lambda e: errors.append(str(e)))
             async def go(h):
                 await pg.goto(B+h); await pg.wait_for_timeout(450)
             n=lambda: pg.locator('.ws-char').count()

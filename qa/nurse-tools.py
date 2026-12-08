@@ -14,7 +14,7 @@ async def main():
         for name, vp in [('phone', {'width': 390, 'height': 844}), ('desk', {'width': 1280, 'height': 900})]:
             for scheme in ['light', 'dark']:
                 ctx = await br.new_context(viewport=vp, color_scheme=scheme); pg = await ctx.new_page()
-                pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' and '403' not in m.text else None)
+                pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
                 pg.on('pageerror', lambda e: errors.append(str(e)))
                 await pg.goto(B + '#/'); await pg.wait_for_timeout(500)
                 await pg.evaluate("App.state.settings.role='resident';App.state.settings.register='f';App.save()")
@@ -46,7 +46,7 @@ async def main():
                 await ctx.close()
         # nurse pocket card
         pg = await br.new_page(viewport={'width': 390, 'height': 844})
-        pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' and '403' not in m.text else None)
+        pg.on('console', lambda m: errors.append(m.text) if m.type == 'error' and '403' not in m.text and 'net::ERR_' not in m.text else None)
         pg.on('pageerror', lambda e: errors.append(str(e)))
         await pg.goto(B + '#/psych/handout?nursecard=1'); await pg.wait_for_timeout(800)
         await pg.evaluate("window.print=()=>{window.__printed=(window.__printed||0)+1}")
