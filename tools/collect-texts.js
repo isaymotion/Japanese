@@ -38,7 +38,7 @@ const add = (s) => {
   s = s.trim();
   if (!s || /[{}<>]/.test(s)) return;      // unfilled templates, markup
   const text = JA.speak(s).trim();
-  if (!text || !HAS_WORD.test(text)) return;
+  if (!text || !(HAS_WORD.test(text) || /^[A-ZＡ-Ｚ]{2,5}$/.test(text))) return;   // 1.6.0: lone acronyms on signs and in the dictionary (AED, ＡＴＭ); voice-overrides.json gives their reading
   const kana = JA.compact(JA.kana(s)).trim();
   if (!byText.has(text)) { byText.set(text, new Map()); stats[source] = (stats[source] || 0) + 1; }
   const m = byText.get(text);
