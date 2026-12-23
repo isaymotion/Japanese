@@ -59,7 +59,8 @@ const PLAN = {
   food: ['fruit-veg', 'meals-drinks', 'table-setting'],
   clothes: ['clothes', 'accessories-colours'],
   nature: ['landscape', 'weather', 'seasons-plants'],
-  daily: ['feelings', 'daily-routine', 'school-office', 'family-tree', 'sports-hobbies', 'clock-calendar']
+  daily: ['feelings', 'daily-routine', 'school-office', 'family-tree', 'sports-hobbies', 'clock-calendar'],
+  life: ['konbini', 'clinic-reception', 'gomi', 'city-office', 'bousai', 'delivery']   // 1.6.0 Living in Japan (FACTS-1.3 A)
 };
 const PLANNED = new Set([].concat(...Object.values(PLAN)));
 

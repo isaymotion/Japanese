@@ -21,7 +21,7 @@ async def main():
             print(' right',right,'level',await pg.evaluate("App.state.level"),'| go',await pg.locator('#pq a.btn.primary').get_attribute('href'),'| overflow',await pg.evaluate("document.documentElement.scrollWidth>innerWidth"))
         await pg.evaluate("location.hash='#/speak'"); await pg.wait_for_timeout(300)
         print('speak all',await pg.locator('.grid').first.locator('.tile').count())
-        await pg.evaluate("location.hash='#/speak?lv=N3'"); await pg.wait_for_timeout(300); print('speak N3',await pg.locator('.grid').first.locator('.tile').count(),await pg.locator('.seg a.on').inner_text())
+        await pg.evaluate("location.hash='#/speak?lv=N3'"); await pg.wait_for_timeout(300); print('speak N3',await pg.locator('.grid').first.locator('.tile').count(),await pg.locator('.seg[aria-label=Level] a.on').inner_text())
         await pg.screenshot(path='/tmp/qa-out/speak_n3.png')
         await pg.evaluate("location.hash='#/speak/kazoku-setsumei'"); await pg.wait_for_timeout(500); print('dialogue overflow',await pg.evaluate("document.documentElement.scrollWidth>innerWidth"), 'raw notation',await pg.evaluate("/《/.test(document.querySelector('#view').innerText)"))
         await pg.screenshot(path='/tmp/qa-out/speak_dialogue.png')
