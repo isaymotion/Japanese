@@ -27,7 +27,7 @@
   const KANJI_RE = new RegExp('[' + JA.KANJI + ']');
   const yomi = (tl) => JA.compact(JA.kana(tl)).trim();                 // reading in kana, as written (katakana kept)
   const hasKanji = (e) => KANJI_RE.test(JA.plain(e.tl));
-  const usable = (e) => e && !/＿/.test(e.tl) && (e.tl.match(/ /g) || []).length <= 3;
+  const usable = (e) => e && e.cat !== 'names' && !/＿/.test(e.tl) && (e.tl.match(/ /g) || []).length <= 3;   // 1.6.0: never name words
   const best = () => S().done.vocab || (S().done.vocab = {});
   const tabs = (tab) => '<div class="seg" role="group" aria-label="View" data-norj style="margin-bottom:12px">' +
     [['quiz', 'Quiz', '#/vocab'], ['match', 'Matching', '#/vocab?tab=match']].map(([k, t, h]) => '<a role="button" href="' + h + '" class="' + (tab === k ? 'on' : '') + '"' + (tab === k ? ' aria-current="page"' : '') + '>' + t + '</a>').join('') + '</div>';
@@ -79,7 +79,7 @@
     take(parts.filter((x) => lvN(x.lv) <= mine)); take(parts);
     const deck = shuffle(words.filter((x) => x !== e && usable(x)));
     take(deck.filter((x) => lvN(x.lv) <= mine)); take(deck);
-    if (out.length < 3) take(shuffle(App.DICT.filter((x) => usable(x) && lvN(x.lv) <= mine)).slice(0, 200));
+    if (out.length < 3) take(shuffle(App.WORDS.filter((x) => usable(x) && lvN(x.lv) <= mine)).slice(0, 200));
     return out;
   }
   function picQs(words, n) {
@@ -95,7 +95,7 @@
         done: (ok) => App.recordAnswer(ok, e.id) };
     });
   }
-  App.vocabPictureCount = (lv) => App.DICT.filter((e) => usable(e) && (!lv || e.lv === lv) && picsOf(e).length).length;   // for QA
+  App.vocabPictureCount = (lv) => App.WORDS.filter((e) => usable(e) && (!lv || e.lv === lv) && picsOf(e).length).length;   // for QA
 
   /* ---------- In context (0.23.0) ---------- */
   // The example sentence of word e with the one token that is the word (in any form) blanked, or null.
@@ -139,17 +139,17 @@
   function ctxOthers(e) {
     const out = [], ens = new Set([norm(e.en)]), tls = new Set([e.ftl]), kns = new Set([e.kn]);
     const take = (list) => { for (const x of list) { if (out.length >= 3) break; if (!usable(x) || /\s/.test(JA.plain(x.tl).trim()) || ens.has(norm(x.en)) || tls.has(x.ftl) || kns.has(x.kn)) continue; out.push(x); ens.add(norm(x.en)); tls.add(x.ftl); kns.add(x.kn); } };
-    take(shuffle(App.DICT.filter((x) => x !== e && x.pos === e.pos && x.lv === e.lv)));
-    if (out.length < 3) take(shuffle(App.DICT.filter((x) => x !== e && x.pos === e.pos)));
+    take(shuffle(App.WORDS.filter((x) => x !== e && x.pos === e.pos && x.lv === e.lv)));
+    if (out.length < 3) take(shuffle(App.WORDS.filter((x) => x !== e && x.pos === e.pos)));
     // 来る and する are the only irregular verbs: fill up with other verbs of the same level, then any verb.
-    if (out.length < 3 && e.pos === 'vi') { take(shuffle(App.DICT.filter((x) => x !== e && /^v/.test(x.pos) && x.lv === e.lv))); take(shuffle(App.DICT.filter((x) => x !== e && /^v/.test(x.pos)))); }
+    if (out.length < 3 && e.pos === 'vi') { take(shuffle(App.WORDS.filter((x) => x !== e && /^v/.test(x.pos) && x.lv === e.lv))); take(shuffle(App.WORDS.filter((x) => x !== e && /^v/.test(x.pos)))); }
     return out;
   }
   const CTX_HINT = 'Choose the word; it may change its ending in the sentence.';
   const LVS = ['N5', 'N4', 'N3', 'N2', 'N1'];
   const perLevel = (ws) => { const c = {}; ws.forEach((e) => { const k = LVS.includes(e.lv) ? e.lv : 'other'; c[k] = (c[k] || 0) + 1; }); return LVS.concat('other').filter((k) => c[k]).map((k) => (k === 'other' ? 'other ' : k + ' ') + c[k]).join(' · '); };
   App.vocabContextOf = ctxOf;
-  App.vocabContextCount = () => { const c = {}; App.DICT.filter(usable).forEach((e) => { if (ctxOf(e)) c[e.lv || '-'] = (c[e.lv || '-'] || 0) + 1; }); return c; };   // for QA and the report
+  App.vocabContextCount = () => { const c = {}; App.WORDS.filter(usable).forEach((e) => { if (ctxOf(e)) c[e.lv || '-'] = (c[e.lv || '-'] || 0) + 1; }); return c; };   // for QA and the report
 
   /* ---------- Type it (0.23.0) ---------- */
   // Typed answers: kana (hiragana or katakana), romaji (as in js/listen.js dictation) or the word as written in kanji.
@@ -161,7 +161,7 @@
   function typedOk(typed, e) {
     const t = clean(typed);
     if (!t) return false;
-    const alts = [e].concat(App.DICT.filter((x) => x !== e && x.nen === e.nen && x.pos === e.pos));
+    const alts = [e].concat(App.WORDS.filter((x) => x !== e && x.nen === e.nen && x.pos === e.pos));
     return alts.some((x) => {
       if (KANJI_RE.test(t)) return t === clean(JA.plain(x.tl)) || JA.toHira(t) === JA.toHira(clean(JA.plain(x.tl)));
       if (/[ぁ-ヺー]/.test(t)) return JA.toHira(t) === x.kn;
@@ -211,7 +211,7 @@
     const take = (list) => { for (const x of list) { if (out.length >= 3) break; if (!usable(x) || ens.has(norm(x.en)) || tls.has(x.ftl)) continue; out.push(x); ens.add(norm(x.en)); tls.add(x.ftl); } };
     const sh = shuffle(words.filter((x) => x !== e));
     take(sh.filter((x) => x.pos === e.pos)); take(sh);
-    if (out.length < 3) { const all = shuffle(App.DICT.filter((x) => x.pos === e.pos)); take(all); take(shuffle(App.DICT).slice(0, 200)); }
+    if (out.length < 3) { const all = shuffle(App.WORDS.filter((x) => x.pos === e.pos)); take(all); take(shuffle(App.WORDS).slice(0, 200)); }
     return out;
   }
   // The same reading with one change: a long vowel added or dropped, small っ added or dropped, or voicing switched.
@@ -239,7 +239,7 @@
     near.slice(0, 2).forEach(add);
     shuffle(variants(ans)).forEach(add);
     near.forEach(add);
-    if (out.length < 3) shuffle(App.DICT.filter((x) => hasKanji(x) && Math.abs([...yomi(x.tl)].length - len) <= 1)).slice(0, 40).map((x) => yomi(x.tl)).forEach(add);
+    if (out.length < 3) shuffle(App.WORDS.filter((x) => hasKanji(x) && Math.abs([...yomi(x.tl)].length - len) <= 1)).slice(0, 40).map((x) => yomi(x.tl)).forEach(add);
     return [ans].concat(out);
   }
   function makeQs(words, mode, n) {
@@ -262,7 +262,7 @@
   // (from My mistakes) or App.vocabQs(lv, n) (new words of one level). Options as in the Meaning mode (others() above).
   // A right answer takes the word off My mistakes (state.mistakes); a wrong one puts it there (App.recordAnswer).
   const drillQ = (e) => {
-    const pool = App.DICT.filter((x) => x.lv === e.lv && usable(x)), o = others(e, pool.length >= 8 ? pool : App.DICT);
+    const pool = App.WORDS.filter((x) => x.lv === e.lv && usable(x)), o = others(e, pool.length >= 8 ? pool : App.WORDS);
     if (o.length < 3) return null;
     return { drill: 'vocab', id: e.id, lv: e.lv,
       html: '<div class="muted small">What does this word mean?</div><div class="row vq-tw"><span class="tl vq-word">' + esc(e.tl) + '</span>' + App.sayBtn(e.tl, e.tl) + '</div>' + (App.POS[e.pos] ? '<div class="muted small">' + esc(App.POS[e.pos]) + '</div>' : ''),
@@ -273,7 +273,7 @@
   };
   App.vocabQs = (lv, n) => {
     if (Array.isArray(lv)) return lv.map((id) => App.dictById[id]).filter(usable).map(drillQ).filter(Boolean);
-    return pick(App.DICT.filter((e) => usable(e) && (!lv || lv === 'all' || e.lv === lv)), n || 10).map(drillQ).filter(Boolean);
+    return pick(App.WORDS.filter((e) => usable(e) && (!lv || lv === 'all' || e.lv === lv)), n || 10).map(drillQ).filter(Boolean);
   };
 
   function quiz(el) {

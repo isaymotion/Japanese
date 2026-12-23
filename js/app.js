@@ -92,6 +92,8 @@
     [/^\/pictures\/bodymap$/, V.pictureBodymap, 'pictures'],
     [/^\/pictures\/(?<id>[\w-]+)$/, V.pictures, 'pictures'],
     [/^\/signs$/, V.signs, 'signs'],
+    [/^\/life$/, V.life, 'life'],
+    [/^\/grammar-find$/, V.grammarFind, 'gfind'],
     [/^\/errors$/, V.errors, 'errors'],
     [/^\/reply$/, V.reply, 'reply'],
     [/^\/immersion$/, V.immersion, 'immersion'],
@@ -102,14 +104,14 @@
     [/^\/new$/, V.whatsnew, 'new'],
     [/^\/about$/, V.about, 'about']
   ];
-  const TITLES = { home: '', practice: 'Practice', kana: 'Kana', kanji: 'Kanji', write: 'Writing practice', verbs: 'Verb trainer', particles: 'Particles', vocab: 'Vocabulary quiz', listen: 'Listening', numbers: 'Numbers and counters', build: 'Sentence builder', cloze: 'Fill the blank', transform: 'Transform the sentence', test: 'Level review test', pairs: 'Word pairs', sounds: 'Sound-symbolic words', pictures: 'Picture words', signs: 'Signs and buttons', errors: 'Find the mistake', reply: 'Listen and reply', immersion: 'Immersion', today: "Today's practice", dict: 'Dictionary', flash: 'Flashcards', lessons: 'Lessons', reading: 'Reading', speak: 'Speaking', psych: 'Psychiatry', placement: 'Placement', progress: 'Progress', settings: 'Settings', new: "What's New", about: 'About' };
+  const TITLES = { home: '', practice: 'Practice', kana: 'Kana', kanji: 'Kanji', write: 'Writing practice', verbs: 'Verb trainer', particles: 'Particles', vocab: 'Vocabulary quiz', listen: 'Listening', numbers: 'Numbers and counters', build: 'Sentence builder', cloze: 'Fill the blank', transform: 'Transform the sentence', test: 'Level review test', pairs: 'Word pairs', sounds: 'Sound-symbolic words', pictures: 'Picture words', signs: 'Signs and buttons', life: 'Living in Japan', gfind: 'Find a grammar pattern', errors: 'Find the mistake', reply: 'Listen and reply', immersion: 'Immersion', today: "Today's practice", dict: 'Dictionary', flash: 'Flashcards', lessons: 'Lessons', reading: 'Reading', speak: 'Speaking', psych: 'Psychiatry', placement: 'Placement', progress: 'Progress', settings: 'Settings', new: "What's New", about: 'About' };
 
   /* ---------- Navigation: one grouped list for the desktop rail, the phone drawer (More) and the #/more page ----------
      [key, href, label, icon]. Group labels are shell strings (data/strings.js); item labels are the app's own. */
   const NAV = [
     ['', [['home', '#/', 'Home', icons.home], ['practice', '#/practice', 'Practice', icons.target], ['today', '#/today', "Today's practice", icons.spark]]],
-    ['nav.learn', [['lessons', '#/lessons', 'Lessons', icons.lesson], ['kana', '#/kana', 'Kana trainer', icons.affix], ['kanji', '#/kanji', 'Kanji', icons.kanji], ['write', '#/write', 'Writing practice sheet', icons.pen], ['reading', '#/reading', 'Reading', icons.read], ['speak', '#/speak', 'Speaking', icons.speak], ['dict', '#/dict', 'Dictionary', icons.book]]],
-    ['nav.drill', [['flash', '#/flash', 'Flashcards', icons.cards], ['vocab', '#/vocab', 'Vocabulary quiz', icons.book], ['pairs', '#/pairs', 'Word pairs', icons.cards], ['sounds', '#/sounds', 'Sound-symbolic words', icons.ear], ['pictures', '#/pictures', 'Picture words', icons.eye], ['signs', '#/signs', 'Signs and buttons', icons.info], ['listen', '#/listen', 'Listening practice', icons.sound], ['reply', '#/reply', 'Listen and reply', icons.ear], ['immersion', '#/immersion', 'Immersion', icons.play || icons.sound], ['numbers', '#/numbers', 'Numbers and counters', icons.chart], ['verbs', '#/verbs', 'Verb and adjective trainer', icons.verb], ['particles', '#/particles', 'Particle drill', icons.spark], ['build', '#/build', 'Sentence builder', icons.affix], ['cloze', '#/cloze', 'Fill the blank', icons.pen], ['transform', '#/transform', 'Transform the sentence', icons.verb], ['errors', '#/errors', 'Find the mistake', icons.eye], ['test', '#/test', 'Level review test', icons.check], ['placement', '#/placement', 'Placement test', icons.target]]],
+    ['nav.learn', [['lessons', '#/lessons', 'Lessons', icons.lesson], ['gfind', '#/grammar-find', 'Find a grammar pattern', icons.search], ['kana', '#/kana', 'Kana trainer', icons.affix], ['kanji', '#/kanji', 'Kanji', icons.kanji], ['write', '#/write', 'Writing practice sheet', icons.pen], ['reading', '#/reading', 'Reading', icons.read], ['speak', '#/speak', 'Speaking', icons.speak], ['dict', '#/dict', 'Dictionary', icons.book]]],
+    ['nav.drill', [['flash', '#/flash', 'Flashcards', icons.cards], ['vocab', '#/vocab', 'Vocabulary quiz', icons.book], ['pairs', '#/pairs', 'Word pairs', icons.cards], ['sounds', '#/sounds', 'Sound-symbolic words', icons.ear], ['pictures', '#/pictures', 'Picture words', icons.eye], ['signs', '#/signs', 'Signs and buttons', icons.info], ['life', '#/life', 'Living in Japan', icons.home], ['listen', '#/listen', 'Listening practice', icons.sound], ['reply', '#/reply', 'Listen and reply', icons.ear], ['immersion', '#/immersion', 'Immersion', icons.play || icons.sound], ['numbers', '#/numbers', 'Numbers and counters', icons.chart], ['verbs', '#/verbs', 'Verb and adjective trainer', icons.verb], ['particles', '#/particles', 'Particle drill', icons.spark], ['build', '#/build', 'Sentence builder', icons.affix], ['cloze', '#/cloze', 'Fill the blank', icons.pen], ['transform', '#/transform', 'Transform the sentence', icons.verb], ['errors', '#/errors', 'Find the mistake', icons.eye], ['test', '#/test', 'Level review test', icons.check], ['placement', '#/placement', 'Placement test', icons.target]]],
     ['nav.interview', [['psych', '#/psych', 'Psychiatry ' + LANG.name, icons.brain], ['p-cases', '#/psych/cases', 'Case simulations', icons.case], ['p-interp', '#/psych/interp', 'What is the patient saying?', icons.ear], ['p-listen', '#/psych/listen', 'Listening drill', icons.sound], ['p-mcases', '#/psych/mcases', 'Admission MSE practice', icons.eye], ['p-dcases', '#/psych/dcases', 'Discharge practice', icons.check], ['p-eot', '#/psych/eot', 'End-of-treatment review', icons.check]]],
     ['nav.tools', [['p-point', '#/psych/point', 'Point board', icons.speak], ['p-mood', '#/psych/mood', 'Mood episode checker', icons.chart], ['p-sud', '#/psych/sud', 'Substance use screen', icons.target], ['p-wd', '#/psych/withdrawal', 'Withdrawal and agitation', icons.spark], ['p-deesc', '#/psych/deesc', 'De-escalation', icons.speak], ['p-discharge', '#/psych/discharge', 'Discharge assessment', icons.check], ['p-mse', '#/psych/mse-sheet', 'MSE interviewer sheet', icons.lesson], ['p-ho', '#/psych/handout', 'Printable handout', icons.read]]],
     ['nav.app', [['progress', '#/progress', 'Progress', icons.chart], ['settings', '#/settings', 'Settings', icons.gear], ['new', '#/new', "What's New", icons.spark], ['about', '#/about', 'About', icons.info]]]
@@ -241,6 +243,7 @@
     transform: 'Change a sentence as asked: negative, past, polite, joined and more', test: 'A timed mixed review of one level, N5 to N1',
     pairs: 'Opposites, near-synonyms and words that go together: match and quiz', sounds: 'Giongo and gitaigo for pain, sleep, mood and more, with examples',
     pictures: 'Words from pictures: tap to learn, find, label and point, a printable body map', signs: 'Signs in the hospital, station and street, and the buttons on machines',
+    life: 'Everyday Japanese off duty: the shop, rubbish day, the clinic, the city office, 119', gfind: 'Search every lesson by pattern, kana, romaji or English meaning',
     errors: 'Tap the one wrong word in a sentence, then see it put right', reply: 'Hear what someone says and choose the natural reply, everyday and on the ward',
     immersion: 'YouTube, radio, podcasts and easy reading by level, with a look-up box for words you hear',
     today: 'One mixed round of 12 from your mistakes in every drill',
@@ -263,6 +266,7 @@
       T('#/particles', 'Grammar', 'Particle drill', 'Choose the particle the sentence needs.') +
       T('#/verbs', 'Grammar', 'Verb trainer', 'The polite, て, ない and other forms, by rule.') +
       T('#/verbs?tab=adj', 'Grammar', 'Adjective trainer', 'Present, negative and past of both adjective types.') +
+      (HAS.lessons ? T('#/grammar-find', 'Grammar', 'Find a grammar pattern', 'Look up a pattern in kana, romaji or English and open its lesson.') : '') +
       (HAS.lessons ? T('#/lessons', 'Quiz', 'Lesson quizzes', Object.keys(s.done.lessons).length + ' of ' + LESSONS.length + ' lessons done.') : '') + '</div>' +
       '<h2 style="margin-top:18px">Grammar drills</h2><div class="grid">' +
       T('#/build', 'Build', 'Sentence builder', 'Put the words of a sentence in the right order.') +
@@ -273,7 +277,8 @@
       '<h2 style="margin-top:18px">Pictures</h2><div class="grid">' +
       T('#/pictures', 'Picture', 'Picture words', 'Learn words from pictures: the body, home, town, animals and more.') +
       T('#/pictures/bodymap', 'Clinic', 'Body map', 'The patient points to where it hurts; print a handout.') +
-      T('#/signs', 'Read', 'Signs and buttons', 'Hospital and station signs, and the buttons on machines.') + '</div>' +
+      T('#/signs', 'Read', 'Signs and buttons', 'Hospital and station signs, and the buttons on machines.') +
+      T('#/life', 'Everyday', 'Living in Japan', 'The shop, rubbish day, the clinic, the city office and calling 119: pictures, signs and dialogues.') + '</div>' +
       '<h2 style="margin-top:18px">Listening</h2><div class="grid">' +
       T('#/reply', 'Listen', 'Listen and reply', 'Hear what someone says, choose the natural reply.') +
       T('#/listen', 'Listen', 'Listening practice', 'Words and sentences by level, dictation, sound pairs.') + '</div>' +
@@ -307,7 +312,7 @@
   };
   routes.push([/^\/more$/, V.more, 'more']);
   routes.push([/^\/practice$/, V.practice, 'practice']);
-  const MORE_KEYS = ['flash', 'vocab', 'listen', 'numbers', 'build', 'cloze', 'transform', 'test', 'pairs', 'sounds', 'pictures', 'signs', 'errors', 'reply', 'immersion', 'today', 'dict', 'kana', 'kanji', 'write', 'verbs', 'particles', 'reading', 'speak', 'placement', 'progress', 'settings', 'new', 'about', 'more'];
+  const MORE_KEYS = ['flash', 'vocab', 'listen', 'numbers', 'build', 'cloze', 'transform', 'test', 'pairs', 'sounds', 'pictures', 'signs', 'life', 'gfind', 'errors', 'reply', 'immersion', 'today', 'dict', 'kana', 'kanji', 'write', 'verbs', 'particles', 'reading', 'speak', 'placement', 'progress', 'settings', 'new', 'about', 'more'];
   App.HAS = HAS;
 
   /* ---------- Header height -> --top (the search drops to a second row on phones) ---------- */

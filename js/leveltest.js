@@ -109,11 +109,11 @@
     const take = (list) => { for (const x of list) { if (out.length >= n) break; if (!usable(x) || ens.has(norm(x.en)) || tls.has(x.ftl)) continue; out.push(x[field]); ens.add(norm(x.en)); tls.add(x.ftl); } };
     const sh = shuffle(pool.filter((x) => x !== e));
     take(sh.filter((x) => x.pos === e.pos)); take(sh);
-    if (out.length < n) take(shuffle(arr(App.DICT)).slice(0, 300));
+    if (out.length < n) take(shuffle(arr(App.WORDS)).slice(0, 300));
     return out.length >= n ? out : null;
   }
   function vocabItems(lv) {
-    const words = arr(App.DICT).filter((e) => e.lv === lv && usable(e));
+    const words = arr(App.WORDS).filter((e) => e.lv === lv && usable(e));
     const used = new Set(), out = [];
     const href = (e) => ['#/dict/' + e.id, 'Word: ' + e.tl];
     shuffle(words).forEach((e) => {

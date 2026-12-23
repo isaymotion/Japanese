@@ -3,6 +3,18 @@
    For every release: add an entry here, then bump APP_META.version (data/app-meta.js) and VERSION in sw.js. */
 window.APP_CHANGELOG = [
   {
+    version: '1.6.0', date: '2026-12-23', title: 'Living in Japan and Find a grammar pattern',
+    items: [
+      { type: 'feature', text: 'Living in Japan (Practice → Living in Japan): one page for everyday Japanese off duty, with the picture sets, signs, machine buttons and dialogues you need at home, in shops, at a clinic and at the city office, and a direct link to the 119 call. Rules differ by town: check your town\'s guide.' },
+      { type: 'feature', text: 'Six new picture sets with their own drawings, in a new Living in Japan group: a convenience store, a clinic reception, rubbish sorting, a city office counter, being ready for an earthquake at home, and post and parcels (93 words, 60 sentences to listen and point).' },
+      { type: 'feature', text: 'Seven Living in Japan dialogues on the Speaking page, with a new Living in Japan filter: at the convenience store, asking at the station, rubbish day, at a pharmacy for a cold, a first visit at a clinic reception, at the city office, and calling 119 for a neighbour.' },
+      { type: 'feature', text: '32 new signs in two new groups: At home and in the neighbourhood, and Earthquakes and staying safe.' },
+      { type: 'feature', text: 'Find a grammar pattern (Lessons → Find a pattern): search all 277 lessons by pattern in kana, kanji or romaji, or by meaning in English, filter by level, or browse by unit (about 1,980 patterns).' },
+      { type: 'update', text: 'Example sentences for the 956 N1 dictionary words that had none, so every N1 word now has one.' },
+      { type: 'update', text: 'Dictionary: 82 new everyday words for living in Japan (rubbish sorting, deliveries, the city office, earthquakes), each with an example, and a new Names topic with 257 surnames, given names and place names met on the kanji pages. Names stay out of quizzes and decks.' }
+    ]
+  },
+  {
     version: '1.5.0',
     date: '2026-12-23',
     title: 'Cleaner top bar and Home',

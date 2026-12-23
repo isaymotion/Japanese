@@ -179,6 +179,8 @@ window.STRINGS = {
     'item.sounds': '擬音語《ぎおんご》・擬態語《ぎたいご》',
     'item.pictures': '絵《え》 で 覚《おぼ》える 言葉《ことば》',
     'item.signs': '看板《かんばん》 と ボタン',
+    'item.life': '日本《にほん》 の 暮《く》らし',
+    'item.gfind': '文法《ぶんぽう》 さがし',
     'item.errors': '間違《まちが》い 探《さが》し',
     'item.reply': '聞《き》いて 答《こた》える',
     'item.immersion': 'イマージョン',
@@ -248,6 +250,12 @@ window.STRINGS = {
     'head.More practice': '追加《ついか》 の 練習《れんしゅう》',
     // 0.24.0: Practice page section and tiles of the picture pages
     'head.Pictures': '絵《え》',
-    'head.Body map': '体《からだ》 の 図《ず》'
+    'head.Body map': '体《からだ》 の 図《ず》',
+    // 1.6.0: Living in Japan and the grammar pattern finder
+    'head.Signs': '看板《かんばん》',
+    'head.Machine buttons': '機械《きかい》 の ボタン',
+    'head.Dialogues': '会話《かいわ》',
+    'head.In an emergency': '緊急《きんきゅう》 の とき',
+    'head.Browse by unit': 'ユニット ごと に 見《み》る'
   }
 };

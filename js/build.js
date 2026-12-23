@@ -95,7 +95,7 @@
       const x = X[l.id];
       if (x && Array.isArray(x.more)) x.more.forEach((p) => Array.isArray(p) && add(p[0], p[1], l.level, 'lesson', lessonLink(l)));
     });
-    const byKey = new Map(App.DICT.map((e) => [App.flat(e.tl) + '|' + norm(e.en), e]));
+    const byKey = new Map(App.WORDS.map((e) => [App.flat(e.tl) + '|' + norm(e.en), e]));
     E.forEach((r) => {
       if (!Array.isArray(r)) return;
       const [k, ja, en] = r, at = String(k).lastIndexOf('|'); if (at < 0) return;

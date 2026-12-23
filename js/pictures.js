@@ -22,7 +22,7 @@
   const { esc, shuffle, pick } = App;
   const V = App.views, S = () => App.state;
   const crumb = (items) => '<div class="breadcrumb">' + items.map(([t, h]) => (h ? '<a href="' + h + '">' + esc(t) + '</a>' : esc(t))).join(' / ') + '</div>';
-  const GROUPS = [['body', 'Body'], ['home', 'Home'], ['town', 'Town and buildings'], ['animals', 'Animals'], ['machines', 'Machines and vehicles'],
+  const GROUPS = [['body', 'Body'], ['home', 'Home'], ['town', 'Town and buildings'], ['life', 'Living in Japan'], ['animals', 'Animals'], ['machines', 'Machines and vehicles'],
     ['food', 'Food'], ['clothes', 'Clothes and colours'], ['nature', 'Nature and weather'], ['daily', 'Daily life']];
   const MODES = [['identify', 'Identify'], ['label', 'Label it'], ['listen', 'Listen and point']];
   const ROUND = 10, MISS_MAX = 200;

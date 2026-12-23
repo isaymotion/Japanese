@@ -8,7 +8,14 @@ const rootDir = path.join(__dirname, '..');
 const ctx = { console }; ctx.window = ctx; ctx.globalThis = ctx; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(rootDir, 'js/ja.js'), 'utf8'), ctx);
 const JA = ctx.JA;
-const files = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(path.join(rootDir, 'js/data')).filter((f) => f.endsWith('.js')).map((f) => 'js/data/' + f);
+// With no arguments: every js/data file, in index.html order (1.6.0: files that extend another file's global, such as
+// signs-life.js pushing into the SIGNS of signs.js, need the page's order), then any file the page does not load.
+const files = process.argv.slice(2).length ? process.argv.slice(2) : (() => {
+  const all = fs.readdirSync(path.join(rootDir, 'js/data')).filter((f) => f.endsWith('.js')).map((f) => 'js/data/' + f);
+  let page = [];
+  try { page = [...fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8').matchAll(/src="(js\/data\/[^"]+\.js)"/g)].map((m) => m[1]).filter((f) => all.includes(f)); } catch (e) { /* no index.html */ }
+  return [...new Set(page.concat(all))];
+})();
 const KANJI = new RegExp('[' + JA.KANJI + ']');
 const OK_WA = new Set(['はは', 'では', 'には', 'とは', 'のは', 'へは', 'からは', 'までは', 'よりは', 'だけは', 'こんにちは', 'こんばんは', 'それでは', 'または', 'あるいは', 'もしくは', 'じつは', 'ときは']);
 let errors = 0, warns = 0;
@@ -45,7 +52,7 @@ function walk(o, where, seen) {
 }
 // Dictionary columns 3 and 4 (js/core.js: POS and App.CATS)
 const DICT_POS = /^(n|v1|v5|vs|vi|ai|an|adv|pron|part|conj|interj|num|ctr|q|pre|suf|phr)$/;
-const DICT_CAT = /^(basics|grammar|pronouns|questions|numbers|counters|time|people|family|body|food|home|money|places|travel|nature|adjectives|verbs|adverbs|emotions|health|mind|risk|substance|meds|hospital|clinical|mimetic|idioms|society|animals|things|clothes)$/;
+const DICT_CAT = /^(basics|grammar|pronouns|questions|numbers|counters|time|people|family|body|food|home|money|places|travel|nature|adjectives|verbs|adverbs|emotions|health|mind|risk|substance|meds|hospital|clinical|mimetic|idioms|society|animals|things|clothes|names)$/;
 // Kanji files: 字 | meanings | on | kun | strokes | group | words | note   (tools/AUTHORING.md)
 const kanjiSeen = new Map();
 function checkKanji(blocks, f) {
@@ -153,10 +160,12 @@ files.forEach((f) => {
   const before = new Set(Object.keys(ctx));
   try { vm.runInContext(fs.readFileSync(path.join(rootDir, f), 'utf8'), ctx, { filename: f }); }
   catch (e) { errors++; console.log('ERROR ' + f + ': does not load: ' + e.message); return; }
-  const names = Object.keys(ctx).filter((k) => !before.has(k) || (k === 'DICT_RAW' && /dict-/.test(f)) || (k === 'PSYCH_SECTIONS' && /psych-phrases/.test(f)) || SHARED.has(k));
+  const names = Object.keys(ctx).filter((k) => !before.has(k) || (k === 'DICT_RAW' && /dict-/.test(f)) || (k === 'PSYCH_SECTIONS' && /psych-phrases/.test(f)) || SHARED.has(k) || (k === 'SIGNS' && /signs-/.test(f) && !/signs-panels/.test(f)));
   names.forEach((n) => {
     const v = ctx[n];
     if (SHARED.has(n)) return walkShared(n, v, f);
+    // SIGNS: signs.js defines it, later signs-*.js files push groups and signs into it (1.6.0); each entry is checked once.
+    if (n === 'SIGNS' && v && typeof v === 'object') return ['groups', 'signs'].forEach((key) => walkShared('SIGNS.' + key, v[key], f));
     if (n === 'DICT_RAW') v.slice(dictDone, (dictDone = v.length)).join('\n').split('\n').forEach((line, i) => { line = line.trim(); if (!line || line.startsWith('#')) return; const c = line.split('|'); if (c.length < 4) { errors++; console.log('ERROR ' + f + ' dictionary line has fewer than 4 columns: ' + line); } check(c[0], f + ' dict'); { const t = c.map((x) => x.trim()); if (!DICT_POS.test(t[2] || '')) { errors++; console.log('ERROR ' + f + ' dict: unknown part of speech "' + t[2] + '": ' + line); } if (!DICT_CAT.test(t[3] || '')) { errors++; console.log('ERROR ' + f + ' dict: unknown category "' + t[3] + '": ' + line); } if (t[4] && !/^(N5|N4|N3|N2|N1|C)$/.test(t[4])) { errors++; console.log('ERROR ' + f + ' dict: level must be N5, N4, N3, N2, N1 or C: ' + line); } if (/[《》]/.test(t[1] || '') || !(t[1] || '').trim()) { errors++; console.log('ERROR ' + f + ' dict: English column missing or has readings in it: ' + line); } } if (JA.hasJa(c[1] || '')) { /* Japanese in the English column is allowed in notes only */ } check(c.slice(5).join('|'), f + ' dict note'); });
     else if (n === 'KANJI_RAW') checkKanji(v, f);
     else walk(v, f + ':' + n, new Set());

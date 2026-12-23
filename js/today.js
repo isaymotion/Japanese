@@ -99,7 +99,7 @@
   /* ---------- Sources ---------- */
   const arr = (x) => (Array.isArray(x) ? x : []);
   const missOf = (k) => { const d = S().done || {}; return d[k] && typeof d[k] === 'object' ? arr(d[k].miss) : []; };
-  const isDict = (id) => typeof id === 'string' && /^d/.test(id) && App.dictById && App.dictById[id];
+  const isDict = (id) => typeof id === 'string' && /^d/.test(id) && App.dictById && App.dictById[id] && !App.isName(App.dictById[id]);   // 1.6.0: name words are never drilled
   // [key, label, recent-first ids, builder(ids) → questions]
   const SOURCES = () => [
     ['cloze', 'Fill the blank', () => missOf('cloze').slice(), (ids) => (App.clozeQs ? App.clozeQs(ids) : [])],

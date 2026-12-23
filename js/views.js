@@ -282,6 +282,7 @@
     LESSONS.filter((l) => !lv || l.level === lv).forEach((l) => (units[l.unit] = units[l.unit] || []).push(l));
     const doneIn = (k) => LESSONS.filter((l) => (!k || l.level === k) && l.id in S().done.lessons).length + ' / ' + LESSONS.filter((l) => !k || l.level === k).length;
     el.innerHTML = '<h1>Lessons</h1>' + (LESSONS.length ? '<p class="muted">Short grammar lessons in order, from the writing system to the forms you need for an interview, each with a quiz. Tap the speaker on any example to hear it.</p>' : soon('The ' + LANG.name + ' lessons')) +
+      (LESSONS.length ? '<p class="noprint" style="margin:0 0 12px"><a class="btn" href="#/grammar-find" id="lfind">' + icons.search + ' Find a pattern</a> <span class="muted small">Look up any grammar pattern by its Japanese, romaji or English meaning.</span></p>' : '') +
       (lvs.length > 1 ? '<div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:4px"><div class="seg" role="group" aria-label="Level">' + [['', 'All']].concat(lvs.map((k) => [k, k])).map(([k, t]) => '<a role="button" href="#/lessons?lv=' + (k || 'all') + '" class="' + (lv === k ? 'on' : '') + '">' + esc(t) + '</a>').join('') + '</div><span class="pill">' + doneIn(lv) + ' done</span></div>' : '') +
       Object.entries(units).map(([u, ls]) => '<h2>' + esc(u) + '</h2><div class="grid">' + ls.map((l) => {
         const sc = S().done.lessons[l.id];
@@ -376,17 +377,25 @@
   };
 
   /* ---------- Speaking ---------- */
+  const TOPICS = [['life', 'Living in Japan']];   // dialogue topics with a filter chip (d.topic)
   V.speak = (el, p, q) => {
     // Level filter (?lv=N3 …), remembered like the ones on the lessons and reading pages. It applies to the dialogues, not the clinical cases.
     q = q || {};
     const lvs = LANG.levels.filter((k) => DIALOGUES.some((d) => d.level === k));
     const lv = q.lv === 'all' ? '' : lvs.includes(q.lv) ? q.lv : lvs.includes(S().speakLevel) && !q.lv ? S().speakLevel : '';
     if ((S().speakLevel || '') !== lv) { S().speakLevel = lv; App.save(); }
-    const shown = DIALOGUES.filter((d) => !lv || d.level === lv), doneN = shown.filter((d) => S().done.dialogues[d.id] != null).length;
+    // 1.6.0: topic filter (?topic=life …, "Living in Japan" dialogues carry topic: 'life'); combines with the level and is remembered like it.
+    const tps = TOPICS.filter(([k]) => DIALOGUES.some((d) => d.topic === k)).map(([k]) => k);
+    const tp = q.topic === 'all' ? '' : tps.includes(q.topic) ? q.topic : tps.includes(S().speakTopic) && !q.topic ? S().speakTopic : '';
+    if ((S().speakTopic || '') !== tp) { S().speakTopic = tp; App.save(); }
+    const shown = DIALOGUES.filter((d) => (!lv || d.level === lv) && (!tp || d.topic === tp)), doneN = shown.filter((d) => S().done.dialogues[d.id] != null).length;
     el.innerHTML = '<h1>Speaking</h1>' + (DIALOGUES.length || PSYCH_CASES.length ? '' : soon(LANG.name + ' dialogues')) + speechSupportNote() +
       '<p class="muted">Each dialogue has three modes: <b>Listen</b> to the whole conversation, <b>Shadow</b> each line after the audio, and <b>Role-play</b>, where your lines are hidden and you say them from the English cue. </p>' +
-      (lvs.length > 1 ? '<div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:10px"><div class="seg" role="group" aria-label="Level">' + [['', 'All']].concat(lvs.map((k) => [k, k])).map(([k, t]) => '<a role="button" href="#/speak?lv=' + (k || 'all') + '" class="' + (lv === k ? 'on' : '') + '">' + esc(t) + '</a>').join('') + '</div><span class="pill">' + doneN + ' / ' + shown.length + ' done</span></div>' : '') + '<div class="grid">' +
-      shown.map((d) => '<a class="tile" href="#/speak/' + d.id + '"><div class="row">' + lvPill(d.level) + (S().done.dialogues[d.id] != null ? '<span class="pill good">' + S().done.dialogues[d.id] + '%</span>' : '') + '</div><h3 style="margin-top:6px">' + esc(d.title) + '</h3><p>' + d.lines.length + ' lines · you are ' + esc(d.roles[d.you]) + '</p></a>').join('') + '</div>' +
+      (lvs.length > 1 || tps.length ? '<div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">' + (lvs.length > 1 ? '<div class="seg" role="group" aria-label="Level">' + [['', 'All']].concat(lvs.map((k) => [k, k])).map(([k, t]) => '<a role="button" href="#/speak?lv=' + (k || 'all') + '" class="' + (lv === k ? 'on' : '') + '">' + esc(t) + '</a>').join('') + '</div>' : '') +
+        (tps.length ? '<div class="seg" role="group" aria-label="Topic">' + [['', 'All topics']].concat(TOPICS.filter(([k]) => tps.includes(k))).map(([k, t]) => '<a role="button" href="#/speak?topic=' + (k || 'all') + '" data-topic="' + (k || 'all') + '" class="' + (tp === k ? 'on' : '') + '"' + (tp === k ? ' aria-current="true"' : '') + '>' + esc(t) + '</a>').join('') + '</div>' : '') +
+        '<span class="pill">' + doneN + ' / ' + shown.length + ' done</span></div>' : '') +
+      (shown.length ? '' : '<div class="notice info">No dialogues for this level and topic yet.</div>') + '<div class="grid">' +
+      shown.map((d) => '<a class="tile" href="#/speak/' + d.id + '"><div class="row">' + lvPill(d.level) + (d.topic === 'life' ? '<span class="pill">Living in Japan</span>' : '') + (S().done.dialogues[d.id] != null ? '<span class="pill good">' + S().done.dialogues[d.id] + '%</span>' : '') + '</div><h3 style="margin-top:6px">' + esc(d.title) + '</h3><p>' + d.lines.length + ' lines · you are ' + esc(d.roles[d.you]) + '</p></a>').join('') + '</div>' +
       (PSYCH_CASES.length ? '<h2 style="margin-top:18px">Clinical dialogues</h2><div class="grid">' + PSYCH_CASES.map((c) => '<a class="tile" href="#/speak/case-' + c.id + '"><div class="row">' + lvPill(c.level) + '<span class="pill warn">clinical</span>' + (c.role === 'nurse' ? '<span class="pill">nurse</span>' : '') + '</div><h3 style="margin-top:6px">' + esc(c.title) + '</h3><p>Role-play the best-practice interview lines.</p></a>').join('') + '</div>' : '');
   };
   function speechSupportNote() {

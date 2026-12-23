@@ -109,6 +109,11 @@
   { let i = 0; DICT.forEach((e) => { if (e.old) e.id = 'd' + i++; }); if (i !== nOld) console.warn('dictionary ids'); }
   App.DICT = DICT;
   App.dictById = Object.fromEntries(DICT.map((e) => [e.id, e]));
+  /* 1.6.0: name words (category 'names', js/data/dict-names.js: surnames, given names, places met on the kanji pages) are
+     dictionary entries for search, the dictionary page and kanji-page links, but never drill material. App.WORDS is the
+     dictionary without them: every quiz, deck, listening and sentence pool uses it (or App.isName) instead of App.DICT. */
+  App.isName = (e) => !!e && e.cat === 'names';
+  App.WORDS = DICT.filter((e) => e.cat !== 'names');
 
   // Root index: root → entries; headword → entries
   const byRoot = new Map(), byHead = new Map();
@@ -146,7 +151,8 @@
     food: 'Food & drink', home: 'Home & things', things: 'Things and machines', clothes: 'Clothes', animals: 'Animals', money: 'Work, school & money', places: 'Places & directions', travel: 'Getting around', nature: 'Weather & nature',
     adjectives: 'Describing words', verbs: 'Common verbs', adverbs: 'Adverbs', society: 'Society, ideas & abstract words',
     emotions: 'Emotions', health: 'Health & symptoms', mind: 'Mind & perception', risk: 'Risk & safety (clinical)', substance: 'Alcohol & substances',
-    meds: 'Medication', hospital: 'Hospital & care', clinical: 'Clinical terms', mimetic: 'Sound-symbolic words (イライラ, ドキドキ…)', idioms: 'Expressions of distress (気, 心, 胸…)'
+    meds: 'Medication', hospital: 'Hospital & care', clinical: 'Clinical terms', mimetic: 'Sound-symbolic words (イライラ, ドキドキ…)', idioms: 'Expressions of distress (気, 心, 胸…)',
+    names: 'Names'
   };
   App.LEVELS = { N5: 'JLPT N5 (beginner)', N4: 'JLPT N4', N3: 'JLPT N3', N2: 'JLPT N2', N1: 'JLPT N1', C: 'Clinical / advanced' };
   // Dictionary browser rows (あ か さ た な は ま や ら わ): the row of a reading's first kana, voiced marks folded in.
@@ -199,7 +205,7 @@
   (Array.isArray(window.PICTURE_SETS) ? window.PICTURE_SETS : []).forEach((x) => { if (x && x.id) push('Picture', x.title || x.id, x.intro || '', (x.parts || []).map((pt) => (pt && (pt.w || '') + ' ' + (pt.en || '')) || '').join(' '), '#/pictures/' + x.id); });
   ((window.SIGNS || {}).signs || []).forEach((x) => { if (x && x.ja) push('Sign', x.en || '', x.ja, x.note || '', '#/signs?tab=learn&g=' + encodeURIComponent(x.g || '')); });
   KANJI.forEach((x) => push('Kanji', x.k, x.mean.join(', '), x.on.join(' ') + ' ' + x.kun.map((r) => r.r + r.o).join(' ') + ' ' + x.words.map((w) => w.tl + ' ' + w.en).join(' '), App.kanjiHref(x.k)));
-  [['Flashcards', '#/flash'], ['Kana trainer: hiragana and katakana', '#/kana'], ['Kanji: chart and drill', '#/kanji'], ['Verb trainer: conjugation', '#/verbs'], ['Adjective trainer', '#/verbs?tab=adj'], ['Particle drill', '#/particles'], ['Picture words', '#/pictures'], ['Body map: where does it hurt', '#/pictures/bodymap'], ['Signs and buttons', '#/signs'], ["Today's practice: a daily round from your mistakes", '#/today'], ['Find the mistake: grammar errors', '#/errors'], ['Listen and reply: choose the natural reply', '#/reply'], ['Immersion: YouTube, radio, podcasts, easy news, live captions', '#/immersion'], ['Placement test', '#/placement'], ['Progress', '#/progress'], ['Settings: furigana, romaji, word spacing, voice', '#/settings'], ["What's New", '#/new'], ['About', '#/about'], ['Dictionary', '#/dict'], ['Listening drill', '#/psych/listen'], ['Point board (' + L.point.title + '): patient points to the answer', '#/psych/point'], ['Practice', '#/practice'], ['Lessons', '#/lessons'], ['Reading', '#/reading'], ['Speaking', '#/speak'], ['Psychiatry', '#/psych'], ['More', '#/more']]
+  [['Flashcards', '#/flash'], ['Kana trainer: hiragana and katakana', '#/kana'], ['Kanji: chart and drill', '#/kanji'], ['Verb trainer: conjugation', '#/verbs'], ['Adjective trainer', '#/verbs?tab=adj'], ['Particle drill', '#/particles'], ['Picture words', '#/pictures'], ['Body map: where does it hurt', '#/pictures/bodymap'], ['Signs and buttons', '#/signs'], ['Living in Japan: everyday Japanese off duty (shops, rubbish, clinic, city office, 119)', '#/life'], ['Find a grammar pattern: search every lesson by pattern, reading, romaji or meaning', '#/grammar-find'], ["Today's practice: a daily round from your mistakes", '#/today'], ['Find the mistake: grammar errors', '#/errors'], ['Listen and reply: choose the natural reply', '#/reply'], ['Immersion: YouTube, radio, podcasts, easy news, live captions', '#/immersion'], ['Placement test', '#/placement'], ['Progress', '#/progress'], ['Settings: furigana, romaji, word spacing, voice', '#/settings'], ["What's New", '#/new'], ['About', '#/about'], ['Dictionary', '#/dict'], ['Listening drill', '#/psych/listen'], ['Point board (' + L.point.title + '): patient points to the answer', '#/psych/point'], ['Practice', '#/practice'], ['Lessons', '#/lessons'], ['Reading', '#/reading'], ['Speaking', '#/speak'], ['Psychiatry', '#/psych'], ['More', '#/more']]
     .forEach(([t, r]) => push('Page', t, '', '', r));
   App.searchAll = (q, limit) => {
     const nq = norm(q);
@@ -239,7 +245,7 @@
   App.decks = () => {
     const decks = [];
     const catGroups = {};
-    DICT.forEach((e) => { (catGroups[e.cat] = catGroups[e.cat] || []).push(e.id); });
+    App.WORDS.forEach((e) => { (catGroups[e.cat] = catGroups[e.cat] || []).push(e.id); });   // no Names deck: names are not drill words
     const psychAll = [];
     (window.PSYCH_SECTIONS || []).forEach((s) => s.phrases.forEach((p, i) => psychAll.push('p:' + s.id + ':' + i)));
     decks.push({ id: 'due', name: 'All due reviews', group: 'Review', ids: Object.keys(state.srs).filter((k) => state.srs[k].due <= Date.now()) });
@@ -249,7 +255,7 @@
     App.KANJI_LEVELS.forEach(([lv, label]) => decks.push({ id: 'kanji-' + lv, name: 'Kanji: ' + (lv === 'C' ? 'clinical set' : 'JLPT ' + label), group: 'Kanji', ids: KANJI.filter((x) => x.lv === lv).map((x) => 'k:' + x.k) }));
     const clinicalCats = ['emotions', 'health', 'mind', 'risk', 'substance', 'meds', 'hospital', 'clinical', 'mimetic', 'idioms'];
     const byLv = {};
-    DICT.forEach((e) => { if (e.lv) (byLv[e.lv] = byLv[e.lv] || []).push(e.id); });
+    App.WORDS.forEach((e) => { if (e.lv) (byLv[e.lv] = byLv[e.lv] || []).push(e.id); });
     Object.keys(App.LEVELS).forEach((lv) => { if (byLv[lv]) decks.push({ id: 'lv-' + lv, name: App.LEVELS[lv] + ' vocabulary', group: 'By level', ids: byLv[lv] }); });
     Object.keys(App.CATS).forEach((c) => { if (catGroups[c]) decks.push({ id: 'c-' + c, name: App.CATS[c], group: clinicalCats.includes(c) ? 'Clinical vocabulary' : 'Vocabulary', ids: catGroups[c] }); });
     return decks;

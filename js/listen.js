@@ -51,7 +51,7 @@
   // Dictionary entries of a level. The dictionary has no Starter level: Starter = N5 words written in kana only
   // (all N5 words if there are too few of them).
   const wordsOf = (lv) => {
-    const all = App.DICT.filter((e) => e.lv === (lv === 'Starter' ? 'N5' : lv) && !/＿/.test(e.tl) && (e.tl.trim().match(/ /g) || []).length <= 2 && e.en);
+    const all = App.WORDS.filter((e) => e.lv === (lv === 'Starter' ? 'N5' : lv) && !/＿/.test(e.tl) && (e.tl.trim().match(/ /g) || []).length <= 2 && e.en);
     if (lv !== 'Starter') return all;
     const kana = all.filter((e) => KANA_ONLY.test(JA.plain(e.tl).replace(/\s/g, '')));
     return kana.length >= 8 ? kana : all;
@@ -70,7 +70,7 @@
     };
     const re = /<div class="ex"><b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span><\/div>/g;
     (window.LESSONS || []).forEach((l) => { let m; re.lastIndex = 0; while ((m = re.exec(l.body || ''))) add(deHtml(m[1]), deHtml(m[2]), l.level); });
-    const byKey = new Map(App.DICT.map((e) => [App.flat(e.tl) + '|' + norm(e.en), e]));
+    const byKey = new Map(App.WORDS.map((e) => [App.flat(e.tl) + '|' + norm(e.en), e]));
     (window.DICT_EX || []).forEach(([key, ja, en]) => {
       const at = String(key).lastIndexOf('|'); if (at < 0) return;
       const e = byKey.get(App.flat(key.slice(0, at)) + '|' + norm(key.slice(at + 1)));
@@ -89,7 +89,7 @@
         const take = (list) => { for (const x of shuffle(list)) { if (d.length >= 3) break; const k = norm(x.en); if (!used.has(k)) { used.add(k); d.push(x.en); } } };
         take(pool.filter((x) => x !== e && x.cat === e.cat));
         if (d.length < 3) take(pool.filter((x) => x !== e));
-        if (d.length < 3) take(App.DICT.filter((x) => x !== e));
+        if (d.length < 3) take(App.WORDS.filter((x) => x !== e));
         return { q: e.tl, say: e.tl, rate: rate(), hideQ: 'Listen, then choose the meaning.', opts: [e.en].concat(d), a: 0, cardId: e.id, exp: e.tl + ' — ' + e.en };
       });
     }
