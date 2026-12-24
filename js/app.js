@@ -40,6 +40,7 @@
 
   /* ---------- Routes ---------- */
   const routes = [
+    [/^\/how-to-use(?:\/(?<id>[\w-]+))?$/, (el, p) => { el.innerHTML = HowTo.page(p.id); }, 'how-to-use'],
     [/^\/$/, V.home, 'home'],
     [/^\/search$/, V.search, ''],
     [/^\/dict$/, V.dict, 'dict'],
@@ -104,7 +105,7 @@
     [/^\/new$/, V.whatsnew, 'new'],
     [/^\/about$/, V.about, 'about']
   ];
-  const TITLES = { home: '', practice: 'Practice', kana: 'Kana', kanji: 'Kanji', write: 'Writing practice', verbs: 'Verb trainer', particles: 'Particles', vocab: 'Vocabulary quiz', listen: 'Listening', numbers: 'Numbers and counters', build: 'Sentence builder', cloze: 'Fill the blank', transform: 'Transform the sentence', test: 'Level review test', pairs: 'Word pairs', sounds: 'Sound-symbolic words', pictures: 'Picture words', signs: 'Signs and buttons', life: 'Living in Japan', gfind: 'Find a grammar pattern', errors: 'Find the mistake', reply: 'Listen and reply', immersion: 'Immersion', today: "Today's practice", dict: 'Dictionary', flash: 'Flashcards', lessons: 'Lessons', reading: 'Reading', speak: 'Speaking', psych: 'Psychiatry', placement: 'Placement', progress: 'Progress', settings: 'Settings', new: "What's New", about: 'About' };
+  const TITLES = { home: '', 'how-to-use': 'How to Use', practice: 'Practice', kana: 'Kana', kanji: 'Kanji', write: 'Writing practice', verbs: 'Verb trainer', particles: 'Particles', vocab: 'Vocabulary quiz', listen: 'Listening', numbers: 'Numbers and counters', build: 'Sentence builder', cloze: 'Fill the blank', transform: 'Transform the sentence', test: 'Level review test', pairs: 'Word pairs', sounds: 'Sound-symbolic words', pictures: 'Picture words', signs: 'Signs and buttons', life: 'Living in Japan', gfind: 'Find a grammar pattern', errors: 'Find the mistake', reply: 'Listen and reply', immersion: 'Immersion', today: "Today's practice", dict: 'Dictionary', flash: 'Flashcards', lessons: 'Lessons', reading: 'Reading', speak: 'Speaking', psych: 'Psychiatry', placement: 'Placement', progress: 'Progress', settings: 'Settings', new: "What's New", about: 'About' };
 
   /* ---------- Navigation: one grouped list for the desktop rail, the phone drawer (More) and the #/more page ----------
      [key, href, label, icon]. Group labels are shell strings (data/strings.js); item labels are the app's own. */
@@ -114,7 +115,7 @@
     ['nav.drill', [['flash', '#/flash', 'Flashcards', icons.cards], ['vocab', '#/vocab', 'Vocabulary quiz', icons.book], ['pairs', '#/pairs', 'Word pairs', icons.cards], ['sounds', '#/sounds', 'Sound-symbolic words', icons.ear], ['pictures', '#/pictures', 'Picture words', icons.eye], ['signs', '#/signs', 'Signs and buttons', icons.info], ['life', '#/life', 'Living in Japan', icons.home], ['listen', '#/listen', 'Listening practice', icons.sound], ['reply', '#/reply', 'Listen and reply', icons.ear], ['immersion', '#/immersion', 'Immersion', icons.play || icons.sound], ['numbers', '#/numbers', 'Numbers and counters', icons.chart], ['verbs', '#/verbs', 'Verb and adjective trainer', icons.verb], ['particles', '#/particles', 'Particle drill', icons.spark], ['build', '#/build', 'Sentence builder', icons.affix], ['cloze', '#/cloze', 'Fill the blank', icons.pen], ['transform', '#/transform', 'Transform the sentence', icons.verb], ['errors', '#/errors', 'Find the mistake', icons.eye], ['test', '#/test', 'Level review test', icons.check], ['placement', '#/placement', 'Placement test', icons.target]]],
     ['nav.interview', [['psych', '#/psych', 'Psychiatry ' + LANG.name, icons.brain], ['p-cases', '#/psych/cases', 'Case simulations', icons.case], ['p-interp', '#/psych/interp', 'What is the patient saying?', icons.ear], ['p-listen', '#/psych/listen', 'Listening drill', icons.sound], ['p-mcases', '#/psych/mcases', 'Admission MSE practice', icons.eye], ['p-dcases', '#/psych/dcases', 'Discharge practice', icons.check], ['p-eot', '#/psych/eot', 'End-of-treatment review', icons.check]]],
     ['nav.tools', [['p-point', '#/psych/point', 'Point board', icons.speak], ['p-mood', '#/psych/mood', 'Mood episode checker', icons.chart], ['p-sud', '#/psych/sud', 'Substance use screen', icons.target], ['p-wd', '#/psych/withdrawal', 'Withdrawal and agitation', icons.spark], ['p-deesc', '#/psych/deesc', 'De-escalation', icons.speak], ['p-discharge', '#/psych/discharge', 'Discharge assessment', icons.check], ['p-mse', '#/psych/mse-sheet', 'MSE interviewer sheet', icons.lesson], ['p-ho', '#/psych/handout', 'Printable handout', icons.read]]],
-    ['nav.app', [['progress', '#/progress', 'Progress', icons.chart], ['settings', '#/settings', 'Settings', icons.gear], ['new', '#/new', "What's New", icons.spark], ['about', '#/about', 'About', icons.info]]]
+    ['nav.app', [['how-to-use', '#/how-to-use', 'How to Use', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.8v.2"/></svg>'], ['progress', '#/progress', 'Progress', icons.chart], ['settings', '#/settings', 'Settings', icons.gear], ['new', '#/new', "What's New", icons.spark], ['about', '#/about', 'About', icons.info]]]
   ];
   App.NAV = NAV;
   /* Page headings in the second shell language (0.14.0). A heading or tile title whose English text is a menu label
@@ -312,7 +313,7 @@
   };
   routes.push([/^\/more$/, V.more, 'more']);
   routes.push([/^\/practice$/, V.practice, 'practice']);
-  const MORE_KEYS = ['flash', 'vocab', 'listen', 'numbers', 'build', 'cloze', 'transform', 'test', 'pairs', 'sounds', 'pictures', 'signs', 'life', 'gfind', 'errors', 'reply', 'immersion', 'today', 'dict', 'kana', 'kanji', 'write', 'verbs', 'particles', 'reading', 'speak', 'placement', 'progress', 'settings', 'new', 'about', 'more'];
+  const MORE_KEYS = ['how-to-use', 'flash', 'vocab', 'listen', 'numbers', 'build', 'cloze', 'transform', 'test', 'pairs', 'sounds', 'pictures', 'signs', 'life', 'gfind', 'errors', 'reply', 'immersion', 'today', 'dict', 'kana', 'kanji', 'write', 'verbs', 'particles', 'reading', 'speak', 'placement', 'progress', 'settings', 'new', 'about', 'more'];
   App.HAS = HAS;
 
   /* ---------- Header height -> --top (the search drops to a second row on phones) ---------- */
@@ -367,7 +368,7 @@
     App.heads(view);
     document.title = (TITLES[key] ? plainStr(lbl('item.' + key, TITLES[key])) + ' · ' : '') + (META.name || 'Hanashimashō');
     App.decorate(view, path, q, key);
-    if (key && key !== 'home' && key !== 'more' && key !== '') { // remember the last pages visited for the More screen and drawer
+    if (key && key !== 'how-to-use' && !(window.HowTo && HowTo.running()) && key !== 'home' && key !== 'more' && key !== '') { // remember the last pages visited for the More screen and drawer
       const h1 = view.querySelector('h1'); const title = (h1 ? headText(h1) : TITLES[key] || key).trim().slice(0, 40);
       const hash = '#' + path + (q && Object.keys(q).length && !q.p ? '?' + new URLSearchParams(q) : '');
       App.state.recent = [{ hash, title, sec: App._section || '' }].concat((App.state.recent || []).filter((r) => r.hash !== hash)).slice(0, 8); App.save(); fillRecent();
@@ -386,7 +387,7 @@
   /* ---------- Breadcrumbs and pins, the same on every page ----------
      A view that draws its own .breadcrumb keeps it. Otherwise a deep page (two or more path segments) gets
      "Section / Page" built from the route, and nested practice pages get their list page in between. */
-  const NO_PIN = new Set(['home', 'more', 'search', 'settings', 'progress', 'new', 'about', 'placement', '']);
+  const NO_PIN = new Set(['how-to-use', 'home', 'more', 'search', 'settings', 'progress', 'new', 'about', 'placement', '']);
   App.decorate = (view, path, q, key) => {
     const h1 = view.querySelector('h1');
     App._section = TITLES[key] || '';

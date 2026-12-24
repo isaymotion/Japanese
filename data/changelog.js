@@ -3,6 +3,14 @@
    For every release: add an entry here, then bump APP_META.version (data/app-meta.js) and VERSION in sw.js. */
 window.APP_CHANGELOG = [
   {
+    version: '1.7.0',
+    date: '2026-12-24',
+    title: 'How to Use, with a guided tour',
+    items: [
+      { type: 'feature', text: 'New How to Use page in the menu: short guides to each part of the app. Tap Show me on a topic and the app points to the real buttons, one step at a time. New users are offered a short tour the first time they open the app.', href: '#/how-to-use' }
+    ]
+  },
+  {
     version: '1.6.0', date: '2026-12-23', title: 'Living in Japan and Find a grammar pattern',
     items: [
       { type: 'feature', text: 'Living in Japan (Practice → Living in Japan): one page for everyday Japanese off duty, with the picture sets, signs, machine buttons and dialogues you need at home, in shops, at a clinic and at the city office, and a direct link to the 119 call. Rules differ by town: check your town\'s guide.' },
